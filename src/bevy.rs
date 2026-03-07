@@ -29,6 +29,8 @@ pub struct LdtkMap {
     pub tilesets: HashMap<i64, Handle<Image>>,
 }
 
+
+#[derive(TypePath)]
 pub struct LdtkLevelLoader;
 
 impl AssetLoader for LdtkLevelLoader {
@@ -54,6 +56,7 @@ impl AssetLoader for LdtkLevelLoader {
     }
 }
 
+#[derive(TypePath)]
 pub struct LdtkLoader;
 
 impl AssetLoader for LdtkLoader {
@@ -69,7 +72,7 @@ impl AssetLoader for LdtkLoader {
     ) -> Result<Self::Asset, Self::Error> {
         let mut bytes = Vec::new();
         reader.read_to_end(&mut bytes).await?;
-        let path = load_context.asset_path().path().to_path_buf();
+        let path = load_context.path().path().to_path_buf();
         let mut project = crate::Project::from_slice(&bytes)?;
 
         if project.external_levels {
@@ -109,7 +112,8 @@ impl AssetLoader for LdtkLoader {
                 tileset.rel_path.as_ref().map(|rel_path| {
                     (
                         tileset.uid,
-                        load_context.path().parent().unwrap().join(rel_path).into(),
+                        // TODO: Find some way to do this without unwrapping
+                        load_context.path().parent().unwrap().path().join(rel_path).into(),
                     )
                 })
             })

@@ -17,14 +17,16 @@ build = "build.rs"
 serde = {version = "1.0", features = ["derive"]}
 serde_json = "1.0"
 thiserror = "2.0.12"
-bevy = { version = "0.16.0", optional = true, default-features = false, features = ["bevy_asset"] }
+bevy = { version = "0.18.0", optional = true, default-features = false, features = ["bevy_asset"] }
 
 [dev-dependencies]
-bevy = "0.16.0"
-
+bevy = "0.18.0"
+anyhow = "1.0.71"
+bevy_ecs_tilemap = "0.18.0"
+bevy_pancam = "0.20.0"
 
 [features]
-default = ["v-1-5-3"]
+default = ["v-1-5-3", "bevy"]
 v-0-6-3 = []
 v-0-6-4 = []
 v-0-7-0 = []

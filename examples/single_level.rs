@@ -9,7 +9,7 @@ fn main() {
     let mut current_level_data: Option<Level> = None;
 
     // load the main project file
-    let project = Project::load_project(BASE_DIR.to_owned() + PROJECT_FILE);
+    let project = Project::load_project(BASE_DIR.to_owned() + PROJECT_FILE).unwrap();
 
     // loop through all the levels and get the relative path to
     // the level that matches the current_level_id
@@ -22,7 +22,7 @@ fn main() {
 
     // try to find a file for the level id.
     match current_level_path {
-        Some(t) => current_level_data = Some(Level::new(BASE_DIR.to_owned() + &t)),
+        Some(t) => current_level_data = Some(Level::new(BASE_DIR.to_owned() + &t).unwrap()),
         None => println!("that level ID is not correct."),
     };
 
