@@ -1,6 +1,6 @@
 [package]
 name = "ldtk_rust"
-version = "0.7.2"
+version = "0.7.3"
 authors = ["Blake Ellis <blake@colormaria.com>"]
 edition = "2024"
 license = "MIT"
@@ -16,14 +16,14 @@ build = "build.rs"
 [dependencies]
 serde = {version = "1.0", features = ["derive"]}
 serde_json = "1.0"
-thiserror = "2.0.12"
-bevy = { version = "0.18.0", optional = true, default-features = false, features = ["bevy_asset"] }
+thiserror = "2.0.19"
+bevy = { version = "0.19.0", optional = true, default-features = false, features = ["bevy_asset", "bevy_image"] }
 
 [dev-dependencies]
-bevy = "0.18.0"
+bevy = "0.19.0"
 anyhow = "1.0.71"
-bevy_ecs_tilemap = "0.18.0"
-bevy_pancam = "0.20.0"
+bevy_ecs_tilemap = "0.19.0"
+bevy_pancam = "0.21.0"
 
 [features]
 default = ["v-1-5-3", "bevy"]

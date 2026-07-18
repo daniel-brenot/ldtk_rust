@@ -1,6 +1,6 @@
 // Code for bevy asset loader
 
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 
 use bevy::{asset::{io::Reader, AssetLoader, AssetPath, LoadedAsset}, platform::collections::HashMap, prelude::*};
 
@@ -42,7 +42,7 @@ impl AssetLoader for LdtkLevelLoader {
         &self,
         reader: &mut dyn Reader,
         _settings: &Self::Settings,
-        load_context: &mut bevy::asset::LoadContext<'_>,
+        _load_context: &mut bevy::asset::LoadContext<'_>,
     ) -> Result<Self::Asset, Self::Error> {
         let mut bytes = Vec::new();
         reader.read_to_end(&mut bytes).await?;
@@ -99,7 +99,10 @@ impl AssetLoader for LdtkLoader {
                 let mf = file.to_str()
                     .ok_or(LdtkError::PathToStringError())?;
                 full_path.push(format!("{parent}/{mf}"));
-                let level_ldtk: LoadedAsset<LevelWrapper> = load_context.loader().immediate().load(full_path).await?;
+                let level_ldtk: LoadedAsset<LevelWrapper> = load_context
+                    .load_builder()
+                    .load_value(full_path)
+                    .await?;
                 project.levels.push(level_ldtk.take().0);
             }
         }
